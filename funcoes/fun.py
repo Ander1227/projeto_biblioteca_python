@@ -149,14 +149,24 @@ def cadastrarLivro():
     '''
 
     id = gerarID()
-    titulo = input("Digite o titulo do livro: ")
-    autor = input("Digite o autor do livro: ")
-    ano_publicacao = int(input("Digite o ano de publicacao: "))
-    livro = [id, titulo, autor, ano_publicacao]
-    with open('dados/livros.txt', 'a', encoding='utf-8') as arq:
-        for item in livro:
-            arq.write(f"{item};")
-        arq.write('\n') #essa quebra de linha separa os dados
+    titulo = input("Digite o titulo do livro: ").strip()
+    autor = input("Digite o autor do livro: ").strip()
+    ano_publicacao = input("Digite o ano de publicacao: ").strip()
+    ano_publicacao_int = verficaSeEint(ano_publicacao)
+    if ano_publicacao_int and autor and titulo:
+        livro = [id, titulo, autor, ano_publicacao]
+        with open('dados/livros.txt', 'a', encoding='utf-8') as arq:
+            for item in livro:
+                arq.write(f"{item};")
+            arq.write('\n') #essa quebra de linha separa os dados
+            print("Cadastrado com sucesso!")
+    elif not ano_publicacao_int:
+        print("O ano de pubicação deve ser no formato (YYYY)")
+    elif not autor:
+        print("O autor não pode estar vazio!")
+    elif not titulo:
+        print("O titulo não pode estar vazio!")
+
 
 
 def cadastrarUsuario():
@@ -168,8 +178,8 @@ def cadastrarUsuario():
     :return:
     '''
 
-    nome = input("Digite o nome do usuario: ")
-    email = input("Digite o email do usuario: ")
+    nome = input("Digite o nome do usuario: ").strip()
+    email = input("Digite o email do usuario: ").strip()
     id = gerarIdUsuario()
     usuario = [id, nome, email]
     with open('dados/usuarios.txt', 'a', encoding='utf-8') as arq:

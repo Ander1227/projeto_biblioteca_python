@@ -21,13 +21,12 @@ while True:
         op = int(op)
         if op == 1: #cadastrar livro
             funcoes.fun.cadastrarLivro()
-            print("Livro Cadastrado com sucesso!")
             Separador()
 
         elif op == 2: #cadastrar usuário
             funcoes.fun.cadastrarUsuario()
             Separador()
-            print("Cadastrado com sucesso!")
+            print("Usuário Cadastrado com sucesso!")
             Separador()
 
         elif op == 3: #listar livros
